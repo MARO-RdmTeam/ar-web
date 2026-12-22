@@ -2077,3 +2077,16 @@ footer { background: rgba(9,14,27,.97); }
 /* كارت البراند في نتائج البحث (عمار للتعريب) */
 .brand-card { border-color: var(--line-gold); box-shadow: 0 0 0 1px rgba(224,170,62,.15), 0 12px 34px rgba(0,0,0,.45); }
 .brand-card .cover img { image-rendering: pixelated; }
+
+/* حسابات المستخدمين + التعليقات */
+.auth-box { max-width: 430px; }
+.auth-tabs { display: flex; gap: 6px; background: rgba(20, 20, 24, 0.8); border: 1px solid var(--line); padding: 4px; border-radius: 14px; margin-bottom: 6px; }
+.auth-tabs .filter-btn { flex: 1; }
+.comment-item { border: 1px solid var(--line); background: rgba(255,255,255,.02); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.comment-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.comment-head b { color: var(--gold2); font-size: 14px; }
+.comment-date { color: var(--mut); font-size: 12px; }
+.comment-text { color: var(--beige); font-size: 14px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+.comment-del { margin-right: auto; background: none; border: 1px solid var(--red); color: var(--red); border-radius: 16px; padding: 2px 12px; font-size: 12px; cursor: pointer; font-family: inherit; }
+.comment-del:hover { background: var(--red); color: #fff; }
+.comment-form textarea { margin-bottom: 10px; }

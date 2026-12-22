@@ -1,19 +1,45 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // 1. إعدادات الموقع العامة: أي زائر يمكنه القراءة، والتعديل فقط للمدير المسجل
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "ammar@admin.com";
+    }
+
+    // 1. إعدادات الموقع: قراءة للجميع، تعديل للأدمن فقط
     match /settings/{doc} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
-    
-    // 2. قائمة وتفاصيل الألعاب المعربة: أي زائر يمكنه التصفح، والإضافة/التعديل/الحذف فقط للمدير
+
+    // 2. الألعاب المعربة: قراءة للجميع، تعديل للأدمن فقط
+    //    (حسابات المستخدمين العادية لا تستطيع تعديل الموقع)
     match /games/{gameId} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
-    
+
+    // 3. ملفات مستخدمي الموقع: كل مستخدم يقرأ ويكتب ملفه فقط
+    match /users/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // 4. التعليقات: قراءة للجميع، إنشاء للمستخدمين المسجلين،
+    //    والحذف لصاحب التعليق أو الأدمن
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 1000
+        && request.resource.data.gameId is string;
+      allow update: if false;
+      allow delete: if request.auth != null
+        && (request.auth.uid == resource.data.uid || isAdmin());
+    }
+
   }
 }
-

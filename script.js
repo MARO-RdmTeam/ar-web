@@ -170,6 +170,7 @@ async function load() {
   if (window.ADMIN) {
     initAdminAuth();
   } else {
+    initUserAuth();
     render();
   }
 }
@@ -211,6 +212,12 @@ function setFilter(filter) {
   }
 }
 
+/* ===== صلاحيات الإدارة: حساب الأدمن فقط يعدّل الموقع، وباقي الحسابات للتعليقات ===== */
+const ADMIN_EMAILS = ["ammar@admin.com"];
+function isAdminUser(u) {
+  return !!u && ADMIN_EMAILS.includes(String(u.email || "").toLowerCase());
+}
+
 /* ===== إدارة تسجيل الدخول السحابي عبر Firebase Auth ===== */
 function initAdminAuth() {
   const lock = $("adminLockScreen");
@@ -239,8 +246,13 @@ function initAdminAuth() {
 
   // الاستماع لحالة جلسة الدخول المشفرة من خادم Google Firebase
   window.auth.onAuthStateChanged(user => {
-    if (user) {
+    if (user && isAdminUser(user)) {
       enableAdmin(user);
+    } else if (user) {
+      if (lock) lock.style.display = "flex";
+      if (app) app.style.display = "none";
+      document.body.classList.remove("admin");
+      if (msg) msg.textContent = "هذا الحساب ليس حساب إدارة. حسابات المستخدمين العادية تُستخدم للتعليقات من الصفحة الرئيسية.";
     } else {
       if (lock) lock.style.display = "flex";
       if (app) app.style.display = "none";
@@ -315,6 +327,185 @@ async function logout() {
   }
   try { sessionStorage.removeItem("ammar_ok"); } catch (e) { }
   location.href = "index.html";
+}
+
+/* ===== حسابات المستخدمين (تسجيل/دخول) ===== */
+let authMode = "login";
+let currentUser = null;
+
+function authErrMsg(e) {
+  const c = (e && e.code) || "";
+  if (c === "auth/invalid-email") return "صيغة البريد الإلكتروني غير صالحة";
+  if (c === "auth/email-already-in-use") return "هذا البريد مسجل من قبل — جرّب تسجيل الدخول";
+  if (c === "auth/weak-password") return "كلمة المرور ضعيفة (6 أحرف على الأقل)";
+  if (c === "auth/user-not-found" || c === "auth/wrong-password" || c === "auth/invalid-credential") return "بيانات الدخول غير صحيحة";
+  if (c === "auth/too-many-requests") return "تم حظر المحاولات مؤقتاً — انتظر دقيقة وحاول مجدداً";
+  if (c === "auth/popup-closed-by-user") return "تم إغلاق نافذة جوجل";
+  if (c === "auth/operation-not-allowed") return "تسجيل الدخول بهذه الطريقة غير مفعّل حالياً";
+  return "حدث خطأ — حاول مجدداً";
+}
+
+function initUserAuth() {
+  if (!window.auth || !window.isFirebaseConfigured || !window.isFirebaseConfigured()) return;
+  window.auth.onAuthStateChanged(async user => {
+    currentUser = user;
+    updateAccountUI();
+    if (user && window.db) {
+      try {
+        await window.db.collection("users").doc(user.uid).set({
+          name: user.displayName || "",
+          email: user.email || "",
+          lastLoginAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      } catch (e) { }
+    }
+    if (window._curGameId) refreshCommentForm(window._curGameId);
+  });
+}
+
+function updateAccountUI() {
+  const btn = $("accountBtn");
+  if (btn) {
+    const sp = btn.querySelector("span");
+    if (sp) sp.textContent = currentUser ? (currentUser.displayName || String(currentUser.email || "حسابي").split("@")[0]) : "حسابي";
+  }
+  const logged = $("aLogged"), forms = $("aForms");
+  if (logged && forms) { logged.hidden = !currentUser; forms.hidden = !!currentUser; }
+  if (currentUser) {
+    const info = $("aUserInfo");
+    if (info) info.textContent = (currentUser.displayName ? currentUser.displayName + " — " : "") + (currentUser.email || "");
+    const al = $("aAdminLink");
+    if (al) al.hidden = !isAdminUser(currentUser);
+  }
+}
+
+function openAuthModal() { updateAccountUI(); openM("mAuth"); }
+
+function setAuthMode(m) {
+  authMode = m;
+  const reg = m === "register";
+  const nw = $("aNameWrap"); if (nw) nw.hidden = !reg;
+  const t = $("aTitle"); if (t) t.textContent = reg ? "إنشاء حساب جديد" : "تسجيل الدخول";
+  const s = $("aSubmit"); if (s) s.textContent = reg ? "إنشاء الحساب" : "دخول";
+  const tl = $("aTabLogin"), tr = $("aTabReg");
+  if (tl) tl.classList.toggle("active", !reg);
+  if (tr) tr.classList.toggle("active", reg);
+  const msg = $("aMsg"); if (msg) msg.textContent = "";
+}
+
+async function doAuth() {
+  const email = ($("aEmail") && $("aEmail").value || "").trim();
+  const pass = ($("aPass") && $("aPass").value) || "";
+  const msg = $("aMsg");
+  if (!email || !pass) { if (msg) msg.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور"; return; }
+  if (msg) msg.textContent = "جاري التنفيذ...";
+  try {
+    if (authMode === "register") {
+      const name = ($("aName") && $("aName").value || "").trim();
+      const cred = await window.auth.createUserWithEmailAndPassword(email, pass);
+      if (name) { try { await cred.user.updateProfile({ displayName: name }); currentUser = cred.user; updateAccountUI(); } catch (e) { } }
+      toast("تم إنشاء حسابك بنجاح 🎉");
+    } else {
+      await window.auth.signInWithEmailAndPassword(email, pass);
+      toast("أهلاً بك في عمار للتعريب ✨");
+    }
+    closeM("mAuth");
+  } catch (e) { console.warn(e); if (msg) msg.textContent = authErrMsg(e); }
+}
+
+async function doGoogleAuth() {
+  const msg = $("aMsg");
+  try {
+    await window.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    closeM("mAuth");
+    toast("أهلاً بك في عمار للتعريب ✨");
+  } catch (e) { console.warn(e); if (msg) msg.textContent = authErrMsg(e); }
+}
+
+async function doLogout() {
+  if (window.auth) { try { await window.auth.signOut(); } catch (e) { } }
+  closeM("mAuth");
+  toast("تم تسجيل الخروج");
+}
+
+/* ===== التعليقات على كل لعبة (Firestore: comments) ===== */
+let commentsUnsub = null;
+
+function refreshCommentForm(gameId) {
+  const wrap = $("commentFormWrap");
+  if (!wrap) return;
+  if (currentUser) {
+    const who = esc(currentUser.displayName || String(currentUser.email || "").split("@")[0]);
+    wrap.innerHTML = `<div class="comment-form">
+      <label>اكتب تعليقك باسم ${who}</label>
+      <textarea id="commentText" rows="3" maxlength="1000" placeholder="شاركنا رأيك في التعريب…"></textarea>
+      <button class="btn" id="sendCommentBtn">نشر التعليق</button>
+    </div>`;
+    const b = $("sendCommentBtn");
+    if (b) b.onclick = () => submitComment(gameId);
+  } else {
+    wrap.innerHTML = `<button class="btn o" onclick="openAuthModal()">سجّل دخولك لكتابة تعليق</button>`;
+  }
+}
+
+function renderComments(items) {
+  const list = $("commentsList");
+  if (!list) return;
+  if (!items.length) {
+    list.innerHTML = '<p style="color:var(--mut)">لا توجد تعليقات بعد — كن أول من يعلّق!</p>';
+    return;
+  }
+  list.innerHTML = items.map(c => {
+    const date = (c.createdAt && c.createdAt.toDate) ? c.createdAt.toDate().toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" }) : "";
+    const canDel = !!currentUser && (c.uid === currentUser.uid || isAdminUser(currentUser));
+    return `<div class="comment-item">
+      <div class="comment-head"><b>${esc(c.author || "مستخدم")}</b><span class="comment-date">${esc(date)}</span>${canDel ? `<button class="comment-del" data-delcomment="${esc(c.id)}">حذف</button>` : ""}</div>
+      <p class="comment-text">${esc(c.text)}</p>
+    </div>`;
+  }).join("");
+  list.querySelectorAll("[data-delcomment]").forEach(b => b.onclick = () => deleteComment(b.dataset.delcomment));
+}
+
+function initComments(gameId) {
+  window._curGameId = gameId;
+  const list = $("commentsList");
+  if (!list) return;
+  refreshCommentForm(gameId);
+  if (commentsUnsub) { try { commentsUnsub(); } catch (e) { } commentsUnsub = null; }
+  if (!window.db) { list.innerHTML = '<p style="color:var(--mut)">التعليقات غير متاحة حالياً.</p>'; return; }
+  list.innerHTML = '<p style="color:var(--mut)">جاري تحميل التعليقات…</p>';
+  try {
+    commentsUnsub = window.db.collection("comments").where("gameId", "==", gameId).limit(100).onSnapshot(snap => {
+      const items = snap.docs.map(d => ({ id: d.id, ...(d.data() || {}) }))
+        .filter(c => c.text)
+        .sort((a, b) => (((b.createdAt && b.createdAt.toMillis) ? b.createdAt.toMillis() : 0) - ((a.createdAt && a.createdAt.toMillis) ? a.createdAt.toMillis() : 0)));
+      renderComments(items);
+    }, err => { console.warn(err); const l = $("commentsList"); if (l) l.innerHTML = '<p style="color:var(--mut)">تعذر تحميل التعليقات.</p>'; });
+  } catch (e) { console.warn(e); list.innerHTML = '<p style="color:var(--mut)">تعذر تحميل التعليقات.</p>'; }
+}
+
+async function submitComment(gameId) {
+  const ta = $("commentText");
+  const text = ((ta && ta.value) || "").trim();
+  if (!text) { toast("اكتب تعليقك أولاً"); return; }
+  if (!currentUser) { openAuthModal(); return; }
+  try {
+    await window.db.collection("comments").add({
+      gameId: gameId,
+      uid: currentUser.uid,
+      author: currentUser.displayName || String(currentUser.email || "مستخدم").split("@")[0],
+      text: text.slice(0, 1000),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    if (ta) ta.value = "";
+    toast("تم نشر تعليقك بنجاح ✔");
+  } catch (e) { console.warn(e); toast("تعذر نشر التعليق — تأكد أنك مسجل الدخول"); }
+}
+
+async function deleteComment(id) {
+  if (!confirm("حذف هذا التعليق؟")) return;
+  try { await window.db.collection("comments").doc(id).delete(); toast("تم حذف التعليق"); }
+  catch (e) { console.warn(e); toast("تعذر حذف التعليق"); }
 }
 
 /* ===== التوجيه (#/game/ID) ===== */
@@ -668,6 +859,7 @@ function renderGame(id) {
     return;
   }
 
+  window._curGameId = g.id;
   const cover = safeUrl(g.cover);
   const shots = (g.shots || []).filter(safeUrl);
   curShots = shots;
@@ -736,6 +928,12 @@ function renderGame(id) {
       </div>
     </section>` : ""}
 
+    <section class="panel" id="commentsPanel">
+      <h2>تعليقات اللاعبين</h2>
+      <div id="commentsList"><p style="color:var(--mut)">جاري تحميل التعليقات…</p></div>
+      <div id="commentFormWrap" style="margin-top:16px;"></div>
+    </section>
+
     ${others.length ? `<section style="margin-top:20px;">
       <div class="panel" style="margin-bottom:18px;">
         <h2 style="margin:0">تعريبات أخرى قد تعجبك</h2>
@@ -745,6 +943,7 @@ function renderGame(id) {
       </div>
     </section>` : ""}
   </div>`;
+  initComments(g.id);
 }
 
 /* ===== تأثير ميل الكروت ثلاثي الأبعاد (3D Card Tilt) ===== */

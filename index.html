@@ -165,6 +165,10 @@
         <input type="text" id="q" placeholder="ابحث عن لعبة أو تعريب…" oninput="renderHome()" autocomplete="off">
         <button id="clearSearch" class="clear-search" onclick="clearSearchInput()" style="display:none" aria-label="مسح البحث">×</button>
       </div>
+      <button class="admin-pill" id="accountBtn" onclick="openAuthModal()" title="حسابي">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span>حسابي</span>
+      </button>
       <a href="admin.html" class="admin-pill" title="لوحة التحكم">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         <span>الإدارة</span>
@@ -339,6 +343,38 @@
 
 <!-- صفحة تفاصيل اللعبة (تتولد تلقائياً بدون فقدان أي بيانات) -->
 <main id="game" class="view" hidden></main>
+
+<!-- نافذة حساب المستخدمين: تسجيل دخول / حساب جديد / جوجل -->
+<div class="modal" id="mAuth" onclick="if(event.target===this)closeM('mAuth')">
+  <div class="box auth-box">
+    <button class="x" onclick="closeM('mAuth')">×</button>
+    <div id="aLogged" hidden>
+      <h2>حسابي</h2>
+      <p id="aUserInfo" style="color:var(--mut);margin-bottom:16px;"></p>
+      <a id="aAdminLink" class="btn" href="admin.html" hidden style="width:100%;margin-bottom:10px;">لوحة الإدارة</a>
+      <button class="btn o" style="width:100%;" onclick="doLogout()">تسجيل الخروج</button>
+    </div>
+    <div id="aForms">
+      <h2 id="aTitle">تسجيل الدخول</h2>
+      <p style="color:var(--mut);margin-bottom:14px;">سجّل دخولك لكتابة التعليقات على التعريبات والتفاعل مع المجتمع.</p>
+      <div class="auth-tabs">
+        <button id="aTabLogin" class="filter-btn active" onclick="setAuthMode('login')">دخول</button>
+        <button id="aTabReg" class="filter-btn" onclick="setAuthMode('register')">حساب جديد</button>
+      </div>
+      <div id="aNameWrap" hidden>
+        <label>الاسم</label>
+        <input id="aName" type="text" placeholder="اسمك الذي سيظهر في التعليقات" autocomplete="name">
+      </div>
+      <label>البريد الإلكتروني</label>
+      <input id="aEmail" type="email" dir="ltr" placeholder="you@example.com" autocomplete="email">
+      <label>كلمة المرور</label>
+      <input id="aPass" type="password" dir="ltr" placeholder="••••••••" autocomplete="current-password">
+      <div id="aMsg" class="lock-error"></div>
+      <button class="btn" id="aSubmit" style="width:100%;margin-top:14px;" onclick="doAuth()">دخول</button>
+      <button class="btn o" id="aGoogle" style="width:100%;margin-top:10px;" onclick="doGoogleAuth()">الدخول بحساب جوجل</button>
+    </div>
+  </div>
+</div>
 
 <!-- نافذة دليل التثبيت التفاعلية (Modal) -->
 <div class="modal" id="mGuide" onclick="if(event.target===this)closeM('mGuide')">
