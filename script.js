@@ -509,8 +509,8 @@ function renderHome() {
     list = list.filter(g => (g.title + " " + (g.desc || "") + " " + (g.status || "") + " " + (g.platform || "")).toLowerCase().includes(q));
   }
 
-  // تحديث البانر البارز (Hero Spotlight Banner)
-  renderHeroSpotlight(list[0] || state.games[0]);
+  // البانر العلوي يعرض اسم وهوية الموقع دائماً (عمار للتعريب)، لا عنوان لعبة
+  renderHeroSpotlight(null);
 
   // تحديث ويدجت أشهر الألعاب في الشريط الجانبي
   renderTopGames();
@@ -558,8 +558,9 @@ function renderHeroSpotlight(featured) {
 
   if (!featured) {
     if (bg) bg.style.backgroundImage = "none";
-    if (title) title.textContent = "عمار للتعريب – تعريب الألعاب الاحترافي";
-    if (desc) desc.textContent = state.settings.tagline || "موقع Ammar Arabic (عمار للتعريب) هو وجهتك الأولى لتحميل تعريبات الألعاب وترجمة ألعاب الفيديو للكمبيوتر والأجهزة الذكية.";
+    const siteName = (((state.settings || {}).name || "") + " " + ((state.settings || {}).sub || "")).trim() || "عمار للتعريب";
+    if (title) title.textContent = siteName + " – تعريب الألعاب الاحترافي";
+    if (desc) desc.textContent = "موقع Ammar Arabic (عمار للتعريب) هو وجهتك الأولى لتحميل تعريبات الألعاب وترجمة ألعاب الفيديو للكمبيوتر والأجهزة الذكية. نقدم لكم باتشات تعريب احترافية مجانية بجودة عالية لتستمتعوا بتجربة كاملة باللغة العربية.";
     if (cta) {
       cta.href = "#/";
       cta.onclick = () => scrollToSection("gamesSection");
