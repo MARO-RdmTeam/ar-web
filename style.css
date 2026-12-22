@@ -2073,3 +2073,7 @@ footer { background: rgba(9,14,27,.97); }
 @media (prefers-reduced-motion: reduce) {
   .hero-mascot { animation: none; }
 }
+
+/* كارت البراند في نتائج البحث (عمار للتعريب) */
+.brand-card { border-color: var(--line-gold); box-shadow: 0 0 0 1px rgba(224,170,62,.15), 0 12px 34px rgba(0,0,0,.45); }
+.brand-card .cover img { image-rendering: pixelated; }

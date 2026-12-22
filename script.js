@@ -515,10 +515,29 @@ function renderHome() {
   // تحديث ويدجت أشهر الألعاب في الشريط الجانبي
   renderTopGames();
 
+  // عند كتابة اسم الموقع في البحث (عمار / عمار للتعريب / Ammar) يظهر كارت البراند أولاً
+  const brandMatch = !!q && (q.includes("عمار") || q.includes("ammar"));
+  const brandCard = brandMatch ? `<article class="card brand-card">
+    <a class="stretch" href="#/" onclick="clearSearchInput()" aria-label="عمار للتعريب"></a>
+    <span class="card-badge">الموقع الرسمي</span>
+    <div class="cover">
+      <img src="logo.jpg" alt="شعار عمار للتعريب" loading="lazy" decoding="async">
+      <span class="card-platform-chip">Ammar Arabic</span>
+      <i class="shine"></i>
+    </div>
+    <div class="card-body">
+      <h3>عمار للتعريب</h3>
+      <p>Ammar Arabic — بوابة تعريب الألعاب. تصفح أحدث الباتشات والتعريبات الاحترافية باللغة العربية من هنا.</p>
+      <div class="card-footer">
+        <span class="card-action-link">تصفح كل التعريبات ←</span>
+      </div>
+    </div>
+  </article>` : "";
+
   // تحديث الشبكة
   if (grid) {
-    grid.innerHTML = list.length
-      ? list.map(cardHTML).join("")
+    grid.innerHTML = (list.length || brandMatch)
+      ? brandCard + list.map(cardHTML).join("")
       : `<div class="empty">
           <div style="font-size:44px;margin-bottom:12px;">🔍</div>
           <h3>${q ? "لم يتم العثور على أي تعريب يطابق بحثك" : "لا توجد ألعاب مضافة في هذا القسم بعد"}</h3>
@@ -529,7 +548,7 @@ function renderHome() {
   // تحديث العداد
   if (cnt) {
     cnt.textContent = state.games.length
-      ? (q ? `${list.length} نتيجة بحث` : `${state.games.length} ${state.games.length > 10 ? "لعبة" : "ألعاب"}`)
+      ? (q ? `${list.length + (brandMatch ? 1 : 0)} نتيجة بحث` : `${state.games.length} ${state.games.length > 10 ? "لعبة" : "ألعاب"}`)
       : "لا توجد ألعاب";
   }
 
