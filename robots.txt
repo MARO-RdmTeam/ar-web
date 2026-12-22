@@ -13,4 +13,4 @@ User-agent: Bingbot
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://ammararabic.onrender.com/sitemap.xml
+Sitemap: https://ammar-arabzation.pages.dev/sitemap.xml

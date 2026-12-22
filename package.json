@@ -1,0 +1,8 @@
+{
+  "name": "ammar-arabic-web",
+  "private": true,
+  "scripts": {
+    "build": "bun build.mjs",
+    "deploy": "wrangler pages deploy dist --project-name ammar-arabzation --branch main"
+  }
+}

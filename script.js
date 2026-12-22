@@ -149,7 +149,7 @@ async function load() {
   // 2. استخدام ملف data.json كنسخة احتياطية في حال عدم وجود اتصال أو قبل الترحيل
   if (!pub) {
     try {
-      const r = await fetch("data.json?" + Date.now());
+      const r = await fetch("/data.json?" + Date.now());
       if (r.ok) pub = await r.json();
     } catch (e) {
       console.warn("Could not load data.json:", e);
@@ -508,18 +508,20 @@ async function deleteComment(id) {
   catch (e) { console.warn(e); toast("تعذر حذف التعليق"); }
 }
 
-/* ===== التوجيه (#/game/ID) ===== */
+/* ===== التوجيه (/games/ID/ مع دعم #/game/ID القديم) ===== */
 function currentId() {
+  const pm = location.pathname.match(/^\/games\/([^/?#]+)/);
+  if (pm) return decodeURIComponent(pm[1]);
   const m = location.hash.match(/^#\/game\/([^/?]+)/);
   return m ? decodeURIComponent(m[1]) : null;
 }
 
 function gameHref(id) {
-  return "#/game/" + encodeURIComponent(id);
+  return "/games/" + encodeURIComponent(id) + "/";
 }
 
 function publicLink(id) {
-  return location.origin + location.pathname.replace(/admin(\.html)?$/, "") + gameHref(id);
+  return location.origin + gameHref(id);
 }
 
 window.addEventListener("hashchange", () => {
@@ -883,7 +885,7 @@ function renderGame(id) {
     ${cover ? `<div class="gv-bg" style="background-image:url('${esc(cover)}')"></div>` : ""}
     <div class="gv-shade"></div>
     <div class="wrap gv-top">
-      <a class="back" href="#/">${I.back}<span>كل التعريبات</span></a>
+      <a class="back" href="/">${I.back}<span>كل التعريبات</span></a>
       <div class="side" style="display:flex;gap:10px;align-items:center;">
         <button class="iconbtn adm-only" data-edit="${esc(g.id)}">تعديل</button>
         <button class="iconbtn adm-only" style="color:var(--red);border-color:var(--red)" data-del="${esc(g.id)}">حذف</button>

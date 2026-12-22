@@ -1,16 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://ammararabic.onrender.com/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <loc>https://ammar-arabzation.pages.dev/</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://ammararabic.onrender.com/og-image.png</image:loc>
+      <image:loc>https://ammar-arabzation.pages.dev/og-image.jpg</image:loc>
       <image:title>Ammar Arabic | عمار للتعريب – تعريب الألعاب</image:title>
       <image:caption>المنصة الرائدة في تعريب وترجمة ألعاب الفيديو للكمبيوتر والهواتف</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ammar-arabzation.pages.dev/games/g1793266224819/</loc>
+    <lastmod>2026-10-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ammar-arabzation.pages.dev/images/games/g1793266224819-cover.jpg</image:loc>
+      <image:title>تعريب لعبة رحلة قصيرة</image:title>
+      <image:caption>🏞️ A Short Hike | نُزهة قصيرة – تعريب عربي للكمبيوتر (PC) استمتع بمغامرة هادئة ومميزة في عالم مفتوح مليء بالطبيعة والأ…</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ammar-arabzation.pages.dev/games/g1793352274431/</loc>
+    <lastmod>2026-10-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ammar-arabzation.pages.dev/images/games/g1793352274431-cover.jpg</image:loc>
+      <image:title>تعريب لعبة لا توجد لعبة</image:title>
+      <image:caption>📱 There Is No Game | لا توجد لعبة — التعريب العربي الكامل للأندرويد (Android) ⚠️ تحذير: لا توجد لعبة هنا على هاتفك! لا…</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ammar-arabzation.pages.dev/games/g1793442392545/</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ammar-arabzation.pages.dev/images/games/g1793442392545-cover.jpg</image:loc>
+      <image:title>تعريب لعبة نداء الواجب 2003</image:title>
+      <image:caption>🎮 Call of Duty (2003) – النسخة العربية استعد لخوض تجربة الحرب العالمية الثانية في واحدة من أشهر ألعاب التصويب الكلاسيك…</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ammar-arabzation.pages.dev/games/g1793447211002/</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ammar-arabzation.pages.dev/images/games/g1793447211002-cover.jpg</image:loc>
+      <image:title>تعريب لعبة وقتي في بورتيا</image:title>
+      <image:caption>🎮 My Time at Portia | وقتي في بورتيا عِش مغامرة ممتعة في عالم بورتيا! ابنِ ورشتك، وازرع، واصنع الأدوات، واستكشف عالمًا…</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ammar-arabzation.pages.dev/games/g1793897342160/</loc>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ammar-arabzation.pages.dev/images/games/g1793897342160-cover.jpg</image:loc>
+      <image:title>تعريب لعبة المتنمر</image:title>
+      <image:caption>🎮 لعبة ((Bully)) معرّبة بالكامل للاندرويد – Android 🇪🇬 استمتعوا بواحدة من أشهر ألعاب العالم المفتوح من شركة Rockstar…</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ammar-arabzation.pages.dev/games/g1794755532897/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ammar-arabzation.pages.dev/images/games/g1794755532897-cover.jpg</image:loc>
+      <image:title>تعريب لعبة Poppy Playtime: Chapter 2</image:title>
+      <image:caption>🎮 لعبة Poppy Playtime: Chapter 2 معرّبة للعربية – Android ━━━━━━━━━━━━━━━━━━ استعد لخوض تجربة رعب ومغامرة مثيرة داخل م…</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ammar-arabzation.pages.dev/games/g1794779138101/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ammar-arabzation.pages.dev/images/games/g1794779138101-cover.jpg</image:loc>
+      <image:title>تعريب لعبة Shovel Knight</image:title>
+      <image:caption>🛡️ Shovel Knight – أندرويد معرّبة للعربية ━━━━━━━━━━━━━━━━━━ 🎮 نبذة عن اللعبة استعد لخوض مغامرة مليئة بالتحديات في لع…</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ammar-arabzation.pages.dev/games/g1795354244436/</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ammar-arabzation.pages.dev/images/games/g1795354244436-cover.jpg</image:loc>
+      <image:title>تعريب لعبة سيليست</image:title>
+      <image:caption>—نقل تعريب Celeste للهاتف— تدور قصة لعبة سيليست (Celeste) حول فتاة تُدعى مادلين، تقرر تسلق جبل سيليست الغامض لتتحدى نفس…</image:caption>
     </image:image>
   </url>
 </urlset>

@@ -66,3 +66,27 @@ service cloud.firestore {
 3. ستفتح لك لوحة الإدارة؛ اضغط على زر **«ترحيل data.json إلى Firebase»** الموجود في الشريط العلوي.
 4. سيتم رفع جميع الألعاب والإعدادات إلى قاعدة البيانات فوراً، وستظهر لجميع زوار موقعك في ثانية واحدة!
 
+---
+
+## النشر على Cloudflare Pages
+
+1. شغّل البناء (يقرأ الألعاب من Firestore ويولّد صفحة ثابتة لكل لعبة + خريطة الموقع):
+
+```bash
+bun build.mjs
+```
+
+   لاستخدام دومين آخر: `SITE_URL=https://example.com bun build.mjs`
+
+2. سجّل الدخول مرة واحدة: `bunx wrangler login`
+
+3. انشر:
+
+```bash
+bunx wrangler pages deploy dist --project-name ammar-arabzation --branch main
+```
+
+- بعد إضافة لعبة جديدة من لوحة الإدارة، أعد البناء والنشر لتظهر لها صفحة خاصة في بحث جوجل. الروابط تعمل فوراً حتى قبل إعادة البناء.
+- لتفعيل التعليقات: انشر القواعد الموجودة في `firestore.rules` من Firebase Console ← Firestore ← Rules.
+- لدخول Google: فعّل مزوّد Google في Firebase Authentication ← Sign-in method، وتأكد أن دومين الموقع موجود في Authorized domains.
+

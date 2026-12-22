@@ -37,3 +37,9 @@
 /og-image.jpg
   Content-Type: image/jpeg
   Cache-Control: public, max-age=604800, immutable
+
+/images/*
+  Cache-Control: public, max-age=604800, immutable
+
+/games/*
+  Cache-Control: public, max-age=0, must-revalidate
