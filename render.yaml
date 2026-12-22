@@ -1,0 +1,24 @@
+# Render Blueprint: إعادة إنشاء خدمة الموقع كـ Static Site من هذا الريبو
+# ملحوظة: الخدمة الحالية ammararabic.onrender.com منشورة بالفعل،
+# والدفع إلى فرع main يُفعّل النشر التلقائي عليها عند تفعيل Auto-Deploy.
+services:
+  - type: web
+    name: ammararabic
+    runtime: static
+    repo: https://github.com/MARO-RdmTeam/ar-web
+    branch: main
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /logo.jpg
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /og-image.jpg
+        name: Cache-Control
+        value: public, max-age=86400

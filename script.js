@@ -606,7 +606,7 @@ function renderTopGames() {
     return `<a href="${gameHref(g.id)}" class="top-game-item">
       <span class="top-rank">${idx + 1}</span>
       <div class="top-thumb">
-        ${cover ? `<img src="${esc(cover)}" alt="">` : `<div style="font-size:18px;text-align:center;line-height:48px;">🎮</div>`}
+        ${cover ? `<img src="${esc(cover)}" alt="" loading="lazy" decoding="async" width="48" height="48">` : `<div style="font-size:18px;text-align:center;line-height:48px;">🎮</div>`}
       </div>
       <div class="top-info">
         <div class="top-title">${esc(g.title)}</div>

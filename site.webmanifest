@@ -4,8 +4,8 @@
   "description": "بوابة تعريب الألعاب - المنصة الرائدة في تعريب وترجمة ألعاب الفيديو للكمبيوتر والهواتف",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#09090b",
-  "theme_color": "#09090b",
+  "background_color": "#0a0f1e",
+  "theme_color": "#0a0f1e",
   "lang": "ar",
   "dir": "rtl",
   "icons": [

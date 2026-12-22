@@ -25,9 +25,9 @@
 <meta property="og:site_name" content="عمار للتعريب">
 <meta property="og:title" content="Ammar Arabic | عمار للتعريب – تعريب الألعاب">
 <meta property="og:description" content="المنصة الرائدة في تعريب وترجمة ألعاب الفيديو للكمبيوتر والهواتف بأعلى جودة واحترافية. تصفح وحمّل باتشات وملفات التعريب مجاناً.">
-<meta property="og:image" content="https://ammararabic.onrender.com/og-image.png">
-<meta property="og:image:secure_url" content="https://ammararabic.onrender.com/og-image.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://ammararabic.onrender.com/og-image.jpg">
+<meta property="og:image:secure_url" content="https://ammararabic.onrender.com/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ammar Arabic | عمار للتعريب – تعريب الألعاب">
@@ -39,7 +39,7 @@
 <meta name="twitter:url" content="https://ammararabic.onrender.com/">
 <meta name="twitter:title" content="Ammar Arabic | عمار للتعريب – تعريب الألعاب">
 <meta name="twitter:description" content="المنصة الرائدة في تعريب وترجمة ألعاب الفيديو للكمبيوتر والهواتف. تحميل باتشات وملفات التعريب مجاناً.">
-<meta name="twitter:image" content="https://ammararabic.onrender.com/og-image.png">
+<meta name="twitter:image" content="https://ammararabic.onrender.com/og-image.jpg">
 <meta name="twitter:image:alt" content="Ammar Arabic - عمار للتعريب">
 
 <!-- Favicon & Mobile App Icons (Google Search Favicon Compliant: Multiples of 48px) -->
@@ -52,7 +52,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#0a0f1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="عمار للتعريب">
@@ -65,7 +65,8 @@
 <link rel="dns-prefetch" href="https://fonts.googleapis.com">
 <link rel="dns-prefetch" href="https://fonts.gstatic.com">
 <link rel="dns-prefetch" href="https://www.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="logo.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 
 <!-- Structured Data (Schema.org JSON-LD: WebSite & Organization for Google Site Names & Logos) -->
@@ -113,7 +114,7 @@
         "width": 512,
         "height": 512
       },
-      "image": "https://ammararabic.onrender.com/og-image.png",
+      "image": "https://ammararabic.onrender.com/og-image.jpg",
       "description": "منصة متخصصة في تعريب ألعاب الفيديو وصناعة باتشات الترجمة العربية الاحترافية لألعاب الكمبيوتر والهواتف."
     }
   ]
@@ -128,10 +129,7 @@
     <div class="nav-brand">
       <a href="#/" class="brand-link" id="navLogo">
         <div class="brand-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="6 3 18 3 21 8 12 22 3 8 6 3"></polygon>
-            <circle cx="12" cy="11" r="2"></circle>
-          </svg>
+          <img src="logo-96.jpg" alt="شعار عمار للتعريب – الملك الظلي" width="96" height="96" decoding="async">
         </div>
         <div class="brand-text">
           <span class="brand-title" id="navTitle">عمار للتعريب</span>
@@ -184,6 +182,9 @@
       <div class="hero-card">
         <div class="hero-bg" id="heroBg"></div>
         <div class="hero-overlay"></div>
+        <div class="hero-mascot" aria-hidden="true">
+          <img src="logo.jpg" alt="" width="512" height="512" fetchpriority="high" decoding="async">
+        </div>
         <div class="hero-content">
           <div class="hero-badge">
             <span class="badge-dot"></span>
@@ -379,6 +380,7 @@
   <div class="wrap footer-wrap">
     <div class="footer-top">
       <div class="footer-brand">
+        <div class="footer-logo"><img src="logo-96.jpg" alt="شعار عمار للتعريب" width="96" height="96" loading="lazy" decoding="async"></div>
         <div class="brand-text">
           <span class="footer-title" id="footTitle">Ammar Arabic | عمار للتعريب</span>
           <span class="footer-desc" id="footTagline">بوابة تعريب الألعاب – نحو محتوى أوسع بلغة الضاد</span>
